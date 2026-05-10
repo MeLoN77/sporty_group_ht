@@ -43,6 +43,4 @@ repos:
         name: verify commit message
         entry: python project_scripts/verify_commit_message.py
         language: system
-        pass_filenames: false
-        always_run: true
         stages: [commit-msg]

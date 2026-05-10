@@ -102,6 +102,7 @@ pip install -r requirements.txt
 
 ```bash
 pre-commit install
+pre-commit install --hook-type commit-msg
 ```
 
 ### 5. Configure environment variables
@@ -182,6 +183,44 @@ Run manually against all files:
 ```bash
 pre-commit run --all-files
 ```
+
+## Running pre-commit manually
+
+Run all `pre-commit` stage hooks against every file without committing:
+
+```bash
+pre-commit run --all-files
+```
+
+Run a specific hook only:
+
+```bash
+pre-commit run flake8 --all-files
+pre-commit run ruff-lint --all-files
+pre-commit run verify-branch-name --all-files
+```
+
+Validate your commit message before committing:
+
+```bash
+echo "[NOJIRA] your message here" | python project_scripts/verify_commit_message.py /dev/stdin
+```
+
+Or use the SCA runner directly (no git involved):
+
+```bash
+python project_scripts/run_sca.py
+```
+
+---
+## Reporting
+
+Run this command to generate report after test run:
+```bash
+allure generate reports/allure-results -o reports/allure-report --clean --single-file
+```
+
+
 
 ---
 
