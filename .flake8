@@ -1,0 +1,18 @@
+[flake8]
+max-line-length = 100
+max-complexity = 10
+exclude =
+    .venv,
+    .git,
+    __pycache__,
+    logs,
+    reports,
+    *.egg-info
+
+extend-ignore =
+    E501,
+    W503,
+    E203
+
+per-file-ignores =
+    tests/*:S101
