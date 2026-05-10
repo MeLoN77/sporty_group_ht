@@ -1,0 +1,48 @@
+default_stages: [pre-commit]
+
+repos:
+  - repo: local
+    hooks:
+      - id: verify-branch-name
+        name: verify branch name
+        entry: python project_scripts/verify_branch_name.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      - id: isort
+        name: isort
+        entry: python -m isort --check-only --diff --profile black --line-length 100
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      - id: flake8
+        name: flake8
+        entry: python -m flake8
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      - id: ruff-lint
+        name: ruff lint
+        entry: python -m ruff check --fix
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      - id: ruff-format
+        name: ruff format
+        entry: python -m ruff format
+        language: system
+        types: [python]
+        stages: [pre-commit]
+
+      - id: verify-commit-message
+        name: verify commit message
+        entry: python project_scripts/verify_commit_message.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [commit-msg]
